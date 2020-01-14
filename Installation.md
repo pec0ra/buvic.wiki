@@ -164,7 +164,27 @@ Here is an example of a (truncated) qasume file `1751130G.117`:
 ...
 ```
 
+## Installer
+
+[`installer.py`](https://github.com/pec0ra/buvic/blob/master/installer.py) is a small script to help deploy the docker UV Server image. It is the preferred way to run BUVIC.
+
+**Instructions:**
+
+`installer.py` requires python 3+.
+To run the script:
+```
+python installer.py
+```
+or on linux simply:
+```
+./installer.py
+```
+Then follow the instructions on terminal
+
+
 ## Demo command
+
+Note: The recommended way to run BUVIC is with the `installer.py` script. If you haven't read the previous section, I suggest that you do so.
 
 The simplest way to start a docker container with buvic is to run:
 ```
