@@ -2,7 +2,7 @@
   "menu": {
     "item": "{{#levelRepeat}}  {{/levelRepeat}}* [{{{title}}}]({{{link}}})\n",
     "category": "{{#levelRepeat}}  {{/levelRepeat}}* {{#link}}[{{{title}}}]({{{link}}}){{/link}}{{^link}}{{{title}}}{{/link}}\n{{{subitems}}}",
-    "category-1": "![logo](https://raw.githubusercontent.com/pec0ra/buvic/master/assets/logo_buvic.png)\n\n{{{subitems}}}\n"
+    "category-1": "# BUVIC's Wiki\n\n{{{subitems}}}\n"
   },
   "rules": {
     "exclude": [],

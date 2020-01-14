@@ -1,4 +1,4 @@
-![logo](https://raw.githubusercontent.com/pec0ra/buvic/master/assets/logo_buvic.png)
+# BUVIC's Wiki
 
   * [Home](./Home)
   * [About](./About)
