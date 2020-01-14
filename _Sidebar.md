@@ -2,7 +2,7 @@
    * [About](about)
        * [What is BUVIC](about#what-is-buvic)
        * [What can it do](about#what-can-it-do)
-   * [Installation](installation)
+   * [Usage](usage)
        * [Docker](installation#docker)
           * [Requirements](installation#requirements)
           * [Installer](installation#installer)
