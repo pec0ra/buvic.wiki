@@ -17,7 +17,9 @@
       "Contributing:-License.md",
       "Contributing:-Code-Style.md",
       "Contributing:-Releases.md",
-      "Contributing:-Implementation-Details.md"
+      "Contributing:-Implementation-Details.md",
+      "Contributing:-Adding-Data-Sources.md",
+      "Contributing:-Adding-Output-Formats.md"
     ]
   },
   "separator": ":-",
