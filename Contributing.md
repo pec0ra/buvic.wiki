@@ -64,11 +64,11 @@ The first interface's implementation is written in [`run_cmd.py`](https://github
 Once the arguments are parsed, their values are passed to the `CalculationUtils` (See [next section](#2-job-creation--handling)).
 
 The second interface's implementation is more complex and consists of the following three files:
-1. [`run.py`](https://github.com/pec0ra/buvic/tree/master/run.py) (or [`docker/run_docker.py`](https://github.com/pec0ra/buvic/tree/master/docker/run_docker.py) for the docker image) which serves as an entry point to start the UVApp.
-2. [`buvic/gui/app.py`](https://github.com/pec0ra/buvic/tree/master/buvic/gui/app.py) which contains the UVApp class.
+1. [`run.py`](https://github.com/pec0ra/buvic/tree/master/run.py) (or [`docker/run_docker.py`](https://github.com/pec0ra/buvic/tree/master/docker/run_docker.py) for the docker image) which serves as an entry point to start the BUVIC App.
+2. [`buvic/gui/app.py`](https://github.com/pec0ra/buvic/tree/master/buvic/gui/app.py) which contains the BUVIC App class.
 3. [`buvic/gui/widgets.py`](https://github.com/pec0ra/buvic/tree/master/buvic/gui/widgets.py) which contains the implementation of some of the more complex interface's widgets.
 
-The UVApp class is the core of the GUI and uses the [remi library](https://github.com/dddomodossola/remi).
+The BUVIC class is the core of the GUI and uses the [remi library](https://github.com/dddomodossola/remi).
 The class initializes the widgets in its `main` method and adds them to its main container.
 
 The most important of the interface's widgets are the `MainForm`s (`PathMainForm` to give files as input and `SimpleMainForm` to give dates
