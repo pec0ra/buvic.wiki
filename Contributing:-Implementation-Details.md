@@ -4,6 +4,7 @@ For this implementation section, we will split the functionality of the applicat
 1. User Interface
 2. Job creation / handling
 3. Calculations
+4. File Generation
 
 ![Technical details](https://raw.githubusercontent.com/pec0ra/buvic/master/assets/technical_detail_1.png)
 
@@ -35,9 +36,31 @@ and brewer id as input). They keep track of the values of their fields and setti
 
 ## 2. Job creation / handling
 
-Job creation and handling is done in the classes [`FileUtils`](https://github.com/pec0ra/buvic/tree/master/buvic/logic/file_utils.py) and [`CalculationUtils`](https://github.com/pec0ra/buvic/tree/master/buvic/logic/calculation_utils.py).
+Job creation and handling is done in the classes [`FileUtils`](https://github.com/pec0ra/buvic/tree/master/buvic/logic/file_utils.py) and
+[`CalculationUtils`](https://github.com/pec0ra/buvic/tree/master/buvic/logic/calculation_utils.py).
 
-Before creating the jobs, all the information required for the Jobs is written in a `CalculationInput` object.
+The first step is the creation of the `CalculationInput` for each of the given day.
+The `FileUtils` class keeps track of the files in the file system and will initialize `CalculationInput` objects with the available files.
+
+Before starting the the calculation, all the required data is collected by parsing the measurement files or querying eubrewnet 
+and this data is written to the `CalculationInput` objects.
+Each data type has its own provider to collect the data. Their implementations can be found in the files
+[`buvic/logic/uv_file.py`](https://github.com/pec0ra/buvic/tree/master/buvic/logic/uv_file.py), [`buvic/logic/ozone.py`](https://github.com/pec0ra/buvic/tree/master/buvic/logic/ozone.py),
+[`buvic/logic/arf_file.py`](https://github.com/pec0ra/buvic/tree/master/buvic/logic/arf_file.py), [`buvic/logic/calibration_file.py`](https://github.com/pec0ra/buvic/tree/master/buvic/logic/calibration_file.py)
+and [`buvic/logic/parameter_file.py`](https://github.com/pec0ra/buvic/tree/master/buvic/logic/parameter_file.py).
+More information about how these providers are implemented can be found in the section
+[Adding Data Sources](./Contributing%3A-Adding-Data-Sources).
+
+Note that the data collection is triggered automatically (and cached) when calling one of the following property on the `CalculationInput`:
+* `uv_file_entries`: get the uv data from a UV file or eubrewnet
+* `ozone`: get ozone data from a B file or eubrewnet
+* `calibration`: get calibration data from a UVR file or eubrewnet
+* `arf`: parses the arf file
+* `parameters`: parses the parameter file
+
+An api call is also made to [darksky.net](https://darksky.net/dev) (if an api key is provided) to get the cloud cover for the day of the
+measurements. This information is used to choose between a clear sky or a diffuse cos correction.
+
 Each `CalculationInput` corresponds to one UV file (measurements for one day). Since multiple measurements are done each day (in each UV
 file), the UV file is divided into sections, each represented as a `UVFileEntry` object.
 In the end, one Job will be created for each `UVFileEntry`. Each Job needs therefore to get a `CalculationInput` as parameter as well as the
@@ -52,34 +75,14 @@ Jobs can be created in four different ways:
 The difference between way 1. (and 4.) and ways 2. and 3. is that way 1 only create Jobs for one `CalculationInput`.
 Ways 2. and 3. make calculation for multiple days and therefore create Jobs for multiple `CalculationInput` objects.
 
-All the Jobs are then scheduled on a `ThreadPoolExecutor` and will run in parallel.
-
 
 ## 3. Calculations
 
 The calculations executed in each Job from the [previous section](#2-job-creation--handling) are mostly implemented in
 [`IrradianceCalculation`](https://github.com/pec0ra/buvic/tree/master/buvic/logic/irradiance_calculation.py).
-The entry point in this class for the calculations is the method `calculate` as explained in the [previous section](#2-job-creation--handling),
+The entry point in this class for the calculations is the method `calculate`.
 this method has access to a `CalculationInput` object for infos about the measurement files and extra parameters as well as the index of the
 section to do the calculations for.
-
-![Calculation workflow](https://raw.githubusercontent.com/pec0ra/buvic/master/assets/technical_detail_2.png)
-
-Before starting the the calculation, all the required data is collected by parsing the measurement files or querying eubrewnet for the data.
-Each file type has its own data provider. Their implementations can be found in the files
-[`buvic/logic/uv_file.py`](https://github.com/pec0ra/buvic/tree/master/buvic/logic/uv_file.py), [`buvic/logic/ozone.py`](https://github.com/pec0ra/buvic/tree/master/buvic/logic/ozone.py),
-[`buvic/logic/arf_file.py`](https://github.com/pec0ra/buvic/tree/master/buvic/logic/arf_file.py), [`buvic/logic/calibration_file.py`](https://github.com/pec0ra/buvic/tree/master/buvic/logic/calibration_file.py)
-and [`buvic/logic/parameter_file.py`](https://github.com/pec0ra/buvic/tree/master/buvic/logic/parameter_file.py).
-
-Note that the file parsing is triggered automatically (and cached) when calling one of the following property on the `CalculationInput`:
-* `uv_file_entries`: get the uv data from a UV file or eubrewnet
-* `ozone`: get ozone data from a B file or eubrewnet
-* `calibration`: get calibration data from a UVR file or eubrewnet
-* `arf`: parses the arf file
-* `parameters`: parses the parameter file
-
-An api call is also made to [darksky.net](https://darksky.net/dev) (if an api key is provided) to get the cloud cover for the day of the
-measurements. This information is used to choose between a clear sky or a diffuse cos correction.
 
 During the calculations, the raw measurements and the calibration data is used to convert the raw UV measurements to a calibrated spectrum.
 A call to LibRadtran is made with the infos from the measurement and parameter files to get `Fdiff`, `Fdir` and `Fglo`.
@@ -90,8 +93,21 @@ This information as well as the input parameters used is returned from the `calc
 
 This `Result` object will later be converted to output files.
 
+Here is an illustration of how each data type is used in the calculation:
 
-## 4. Performance
+![Calculation workflow](https://raw.githubusercontent.com/pec0ra/buvic/master/assets/technical_detail_2.png)
+
+
+## 4. File generation
+
+Finally the `Result` objects are used to generate the output files.
+Each output file either uses one `Result` if it represents the data for one section or multiple `Results` if it represents the data for a
+whole day.
+
+More information about file generation implementation can be found in the section
+[Adding Output Formats](./Contributing%3A-Adding-Output-Formats).
+
+## Performance
 
 The two main performance bottlenecks in this application are:
 1. API calls to EUBREWNET and [darksky.net](https://darksky.net/dev)
