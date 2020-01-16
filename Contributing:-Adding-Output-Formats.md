@@ -111,11 +111,9 @@ lines (for a "Per file" format):
 
 ```python
 # Create the link
-download_button = gui.FileDownloader(
+download_button = FileDownloadLink(
     "relative/path/your_file_name.csv",
-    path.join(OUTPUT_DIR, "relative/path/your_file_name.csv"),
-    width=330,
-    style="margin-top: 5px; margin-bottom: 5px",
+    True  # Setting this to true will make the link stand apart from the other one by adding an extra margin
 )
 
 # Add the link to the container
