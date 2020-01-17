@@ -1,6 +1,8 @@
 # Docker
 
-The preferred way to install BUVIC is to use docker.
+The preferred way to install BUVIC is to use docker (see [why](./Contributing%3A-Implementation-Details#docker-vs-python-app)).
+
+Running the docker image can either be done with the [installer](#installer) or with [docker-compose](#docker-compose)
 
 
 ## Installer
@@ -20,10 +22,48 @@ or on linux simply:
 ```
 Then follow the instructions on terminal
 
+**Upgrading BUVIC**
+
+To upgrade, just run the installer again and choose the version you want.
+
+
+## Docker Compose
+
+It is possible to use [Docker Compose](https://docs.docker.com/compose/) to easily configure and start BUVIC's docker image.
+
+**Instructions:**
+Docker Compose needs to be installed first.
+If you use Windows or Mac, you are lucky because Docker Compose comes preinstalled with docker.
+If you use another OS, see the [install instructions](https://docs.docker.com/compose/install/).
+
+Clone [BUVIC's repository](https://github.com/pec0ra/buvic) or download the
+[`docker-compose.yml`](https://github.com/pec0ra/buvic/blob/master/docker/docker-compose.yml) file.
+
+Open a terminal and navigate to the directory where the
+`docker-compose.yml` file is (it's in `docker/` if you cloned the repository) and make the needed changes (see
+comments).
+
+Then run
+```
+docker-compose up -d
+```
+The option `-d` tells docker-compose to run as a daemon (in the background). If you want the image to run in the terminal, skip this option.
+
+
+**Upgrading BUVIC**
+
+To upgrade BUVIC, run the following commands in the same directory as the `docker-compose.yml` file:
+```shell script
+docker-compose down
+docker pull pmodwrc/buvic
+docker-compose up
+```
+
 
 ## Demo command
 
-Note: The recommended way to run BUVIC is with the `installer.py` script. If you haven't read the previous section, I suggest that you do so.
+Note: The recommended way to run BUVIC is with the `installer.py` script or docker-compose.
+If you haven't read the previous sections, I suggest that you do so.
 
 The simplest way to start a docker container with buvic is to run:
 ```

@@ -123,3 +123,20 @@ Parallelization is implemented with the python's `ThreadPoolExecutor` which make
 parts are in the class [`CalculationUtils`](https://github.com/pec0ra/buvic/tree/master/buvic/logic/calculation_utils.py) in methods `calculate_for_inputs` (data collection) 
 and `_execute_jobs` (calculation jobs). The number of threads used in the pool equal the number of cpu cores plus 4 with a limit at 20
 threads.
+
+
+### Docker vs Python app
+
+If you have tried both the Docker and Python app, you have probably noticed that the docker version is a lot faster.
+This is due to the way BUVIC calls LibRadtran.
+
+Due to the complexity of installing LibRadtran, BUVIC's python app doesn't run it directly but starts a docker image wrapping LibRadtran
+(see [`libradtran_command.py`](https://github.com/pec0ra/buvic/blob/master/buvic/libradtran_command.py)).
+The overhead of starting a docker container for every call to LibRadtran makes it quite slow.
+
+The docker abstraction allows us however to directly include LibRadtran inside BUVIC's docker image.
+BUVIC in the docker image can therefore directly access the library without having to start another docker container (see docker's 
+[`libradtran_command.py`](https://github.com/pec0ra/buvic/blob/master/docker/libradtran_command.py)).
+
+Note that if you have LibRadtran installed locally, changing the `libradtran_command.py` to call the local installation should make the
+python app about as fast as the docker image (not tested).
