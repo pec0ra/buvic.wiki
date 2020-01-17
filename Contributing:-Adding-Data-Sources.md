@@ -27,14 +27,6 @@ We add the new field with the following line:
 ```python
 arf_data_source: DataSource = DataSource.FILES
 ```
-We also need to read from the json file when loading the settings. For this we edit the method `load` and add the following lines at the
-correct place of the constructor:
-```python
-dict_settings["arf_data_source"]
-if "arf_data_source" in dict_settings
-else DataSource.FILES,
-```
-These lines check if `arf_data_source` is already defined in the settings. If yes, it uses this value. Otherwise it uses the default value.
 
 
 #### Adding a new widget to the settings' GUI
