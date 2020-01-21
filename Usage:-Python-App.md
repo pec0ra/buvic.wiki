@@ -14,7 +14,8 @@ In addition, you will need docker to execute LibRadtran. It might be possible to
 ### Directory structure
 
 The directory structure required is the same as for docker.
-By default, the `instr` and `uvdata` folders are in [`data`](https://github.com/pec0ra/buvic/tree/master/data) and the `output_dir` folder is at `out`.
+Both folders `instr` and `uvdata` must be in the same directory which we will call input directory.
+By default, the input directory is [`data`](https://github.com/pec0ra/buvic/tree/master/data) and the `output_dir` folder is at `out`.
 
 
 ### Environment Variables
@@ -38,6 +39,7 @@ The command line offers 3 different possibilities to perform irradiance calculat
 1. Calculate for dates and brewer id
 2. Calculate for given files
 3. Calculate for all files of a given directory
+4. Watch a directory for new/changed files and convert them automatically
 
 
 **Instructions:**
@@ -52,34 +54,37 @@ python run_cmd.py --help
 ```
 which yields the result:
 ```
-  usage: run_cmd.py [-h]
-                    (--dates-and-brewer-id DATE_START DATE_END BREWER_ID | --paths UV_FILE B_FILE UVR_FILE ARF_FILE | --all)
-                    [--input-dir INPUT_DIR] [--output-dir OUTPUT_DIR]
-                    [--config CONFIG]
-  
-  Brewer UV Irradiance Calculator
-  
-  optional arguments:
-    -h, --help            show this help message and exit
-    --dates-and-brewer-id DATE_START DATE_END BREWER_ID, -d DATE_START DATE_END BREWER_ID
-                          The dates, in iso format (e.g. 2019-03-24, and the id
-                          of the brewer to get the data from
-    --paths UV_FILE B_FILE UVR_FILE ARF_FILE, -p UV_FILE B_FILE UVR_FILE ARF_FILE
-                          The paths to the files. UV_FILE: The file containing
-                          the raw uv measurements. B_FILE: The file containing
-                          the ozone measurements. UVR_FILE: The UVR file
-                          containing calibration data. ARF_FILE: The file
-                          containing the arf data
-    --all                 Finds and converts all UV files in the input directory
-    --input-dir INPUT_DIR, -i INPUT_DIR
-                          The directory to get the files from
-    --output-dir OUTPUT_DIR, -o OUTPUT_DIR
-                          The directory to save the results in
-    --config CONFIG, -c CONFIG
-                          The path to the setting file to use
+usage: run_cmd.py [-h]
+                  (--dates-and-brewer-id DATE_START DATE_END BREWER_ID | --paths UV_FILE B_FILE UVR_FILE ARF_FILE | --all | --watch)
+                  [--input-dir INPUT_DIR] [--output-dir OUTPUT_DIR]
+                  [--config CONFIG]
+
+Brewer UV Irradiance Calculator
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --dates-and-brewer-id DATE_START DATE_END BREWER_ID, -d DATE_START DATE_END BREWER_ID
+                        The dates, in iso format (e.g. 2019-03-24, and the id
+                        of the brewer to get the data from
+  --paths UV_FILE B_FILE UVR_FILE ARF_FILE, -p UV_FILE B_FILE UVR_FILE ARF_FILE
+                        The paths to the files. UV_FILE: The file containing
+                        the raw uv measurements. B_FILE: The file containing
+                        the ozone measurements. UVR_FILE: The UVR file
+                        containing calibration data. ARF_FILE: The file
+                        containing the arf data
+  --all                 Finds and converts all UV files in the input directory
+  --watch, -w           Watches the input directory for file changes and
+                        automatically converts changed UV files
+  --input-dir INPUT_DIR, -i INPUT_DIR
+                        The directory to get the files from. It must contain
+                        two subdirectories called 'instr' and 'uvdata'
+  --output-dir OUTPUT_DIR, -o OUTPUT_DIR
+                        The directory to save the results in
+  --config CONFIG, -c CONFIG
+                        The path to the setting file to use
 ```
 
-The options `--days-and-brewer-id`, `--paths` and `--all` correspond to the 3 different ways to run the tool and only one can be used at a time.
+The options `--days-and-brewer-id`, `--paths`, `--all` and `--watch` correspond to the 4 different ways to run the tool and only one can be used at a time.
 
 The options `--input-dir`, `--output-dir` and `--config` are optional parameters and can be used with any of the 3 options cited above.
 If not specified, default values will be used.
@@ -127,3 +132,16 @@ Run the calculations for all the files found in the `data` directory and write t
 python run_cmd.py --all -i data/ -o output/
 ```
 Note that if `--input-dir` (or `-i`) is not specified, the file paths are relative to the working directory.
+
+### 4. Watchdog
+
+Monitor a directory for new files and run the calculation for every new/modified UV file.
+Calculations will be skipped if UVR file is not available.
+
+**Examples:**
+
+Watch the directory `measurements` for new files:
+```
+python run_cmd.py --watch --input-dir measurements/
+```
+Note that if `--input-dir` is not specified, the measurement files will be taken from `data/`.

@@ -32,6 +32,7 @@ To upgrade, just run the installer again and choose the version you want.
 It is possible to use [Docker Compose](https://docs.docker.com/compose/) to easily configure and start BUVIC's docker image.
 
 **Instructions:**
+
 Docker Compose needs to be installed first.
 If you use Windows or Mac, you are lucky because Docker Compose comes preinstalled with docker.
 If you use another OS, see the [install instructions](https://docs.docker.com/compose/install/).
