@@ -1,1 +1,2 @@
-BUVIC | Brewer UV Irradiance Calculation ![PMODWRC Logo](https://raw.githubusercontent.com/pec0ra/buvic/master/assets/pmodwrc_logo.png)
+BUVIC | Brewer UV Irradiance Calculation 
+<img src="https://raw.githubusercontent.com/pec0ra/buvic/master/assets/pmodwrc_logo.png" align="right" height="50px" />
