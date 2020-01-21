@@ -6,6 +6,7 @@
     * [Requirements](./Usage%3A-Requirements)
     * [Docker](./Usage%3A-Docker)
     * [Python App](./Usage%3A-Python-App)
+    * [Settings](./Usage%3A-Settings)
   * [Contributing](./Contributing)
     * [License](./Contributing%3A-License)
     * [Code Style](./Contributing%3A-Code-Style)
