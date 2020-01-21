@@ -1,3 +1,11 @@
+
+In BUVIC's Web Application, Settings can be changed by clicking on the `Settings` button. Settings are saved in a file called
+`.buvic-settings.conf` in the home directory.
+
+For the [command line app](./Usage%3A-Python-App#command-line-usage), setting files can be loaded with the option
+`--config <setting_file_path>` and, for the [watchdog docker image TODO: link](TODO), a directory containing a setting file called
+`settings.json` can be mounted as volume at `/config`.
+
 ## Available Settings
 
 | Field                           	| Value                                                                    	| Default                           | Description                                                                                                                                                                                                                                                	|
@@ -32,11 +40,6 @@ Woudc Info fields:
 
 
 ## Setting files
-
-For the [command line app](./Usage%3A-Python-App#command-line-usage), setting files can be loaded with the option
-`--config <setting_file_path>` and, for the [watchdog docker image TODO: link](TODO), a directory containing a setting file called
-`settings.json` can be mounted as volume at `/config`.
-
 
 The setting file content must have the following structure:
 ```json
