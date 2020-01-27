@@ -22,6 +22,7 @@ For the [command line app](./Usage%3A-Python-App#command-line-usage), setting fi
 | `uv_data_source`                	| `Files` or `EUBREWNET`                                                   	| `Files`                           | The data source for UV measurement                                                                                                                                                                                                                         	|
 | `ozone_data_source`             	| `Files` or `EUBREWNET`                                                   	| `Files`                           | The data source for ozone                                                                                                                                                                                                                                  	|
 | `uvr_data_source`               	| `Files` or `EUBREWNET`                                                   	| `Files`                           | The data source for the calibration data                                                                                                                                                                                                                   	|
+| `brewer_model_data_source`       	| `Files` or `EUBREWNET`                                                   	| `Files`                           | The data source for the brewer model (used to determine straylight correction)                                                                                                                                                                               	|
 | `activate_woudc`                	| Boolean (`true` or `false`)                                              	| `false`                           | Whether to output a file in the WOUDC format                                                                                                                                                                                                               	|
 | `woudc_info`                    	| A WoudcInfo json object (see table below)                                	|                                   | The custom info for the WOUDC output file                                                                                                                                                                                                                  	|
 
@@ -60,6 +61,7 @@ The setting file content must have the following structure:
    "uv_data_source":"Files",
    "ozone_data_source":"Files",
    "uvr_data_source":"Files",
+   "brewer_model_data_source":"Files",
    "activate_woudc":false,
    "woudc_info":{
       "agency":"",

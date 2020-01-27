@@ -130,33 +130,35 @@ The output files are in the qasume format.
 Their names have the following pattern: `<days><hour><minute>.<brewer_id>` and are placed in subdirectories with instrument id and year as
 names. In the file name pattern, *days* is the number of days since new year and *hour* and *minute* is the time of the measurement.
 
-Each qasume file begins with four header lines, each beginning with `% `.
+Each qasume file begins with five header lines, each beginning with `% `.
 The first header line contains information about the file generation.
-The second header line contains the place of the measurement with its name, latitude and longitude.
-The third line gives information about the parameter used for calculation. Each info has the format `<name>=<value>` and infos are
+The second header line contains the URL to BUVIC's source code.
+The third header line contains the place of the measurement with its name, latitude and longitude.
+The fourth line gives information about the parameter used for calculation. Each info has the format `<name>=<value>` and infos are
 separated by a tabulation.
 The value for `coscor` is followed by the cloud coverage in parenthesis if this value was taken from [darksky](https://darksky.net/dev).
-The fourth line contains the headers for the three columns of data.
+The fifth line contains the headers for the three columns of data.
 
 After the header, the following rows contain the data. Each row contains three values separated by white spaces: the wavelength, the spectral
 irradiance and the time of the measurement (see the third line of the header for more details).
 
-Here is an example of a (truncated) qasume file `1751130G.117`:
+Here is an example of a (truncated) qasume file `1751500G.166`:
 ```
-% Generated with Brewer UV Irradiance Calculation v2.1
+% Generated with Brewer UV Irradiance Calculation v4.1 at 2020-01-27 09:53:23
+% https://github.com/pec0ra/buvic
 % El Arenosillo 37.1N 6.73W
-% type=ua	coscor=clear_sky(darksky:0.67)	tempcor=false	straylightcor=false	o3=312.1DU	albedo=0.04	alpha=1.3	beta=0.1
+% type=ua	coscor=clear_sky(darksky:0.87)	tempcor=1.0	straylightcor=Applied	o3=304.1DU	albedo=0.04	alpha=1.3	beta=0.1	uvr_source=data/instr/UVR17319.166
 % wavelength(nm)	spectral_irradiance(W m-2 nm-1)	time_hour_UTC
-290.0	 0.000001157	   11.50033
-290.5	 0.000000000	   11.50133
-291.0	 0.000000000	   11.50217
-291.5	 0.000001131	   11.50300
-292.0	 0.000008208	   11.50383
-292.5	 0.000051625	   11.50467
-293.0	 0.000050769	   11.50550
-293.5	 0.000090523	   11.50633
-294.0	 0.000153403	   11.50717
-294.5	 0.000206659	   11.50800
-295.0	 0.000307826	   11.50883
+290.0	 0.000000000	   15.00017
+290.5	 0.000000000	   15.00133
+291.0	 0.000000000	   15.00217
+291.5	 0.000000000	   15.00300
+292.0	 0.000000753	   15.00383
+292.5	 0.000019589	   15.00467
+293.0	 0.000031382	   15.00550
+293.5	 0.000040690	   15.00633
+294.0	 0.000069275	   15.00717
+294.5	 0.000108455	   15.00800
+295.0	 0.000185324	   15.00883
 ...
 ```
