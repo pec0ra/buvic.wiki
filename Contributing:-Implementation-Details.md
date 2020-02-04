@@ -135,8 +135,7 @@ Due to the complexity of installing LibRadtran, BUVIC's python app doesn't run i
 The overhead of starting a docker container for every call to LibRadtran makes it quite slow.
 
 The docker abstraction allows us however to directly include LibRadtran inside BUVIC's docker image.
-BUVIC in the docker image can therefore directly access the library without having to start another docker container (see docker's 
-[`libradtran_command.py`](https://github.com/pec0ra/buvic/blob/master/docker/libradtran_command.py)).
+BUVIC in the docker image can therefore directly access the library without having to start another docker container.
 
 Note that if you have LibRadtran installed locally, changing the `libradtran_command.py` to call the local installation should make the
 python app about as fast as the docker image (not tested).
